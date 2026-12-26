@@ -49,7 +49,14 @@
 - The Evidence 仍为 `hidden`，只在源码保留。
 - 页脚保留「由退火科技提供技术支持」与 NASA 图像署名。
 
-## 预览、分享与部署
+## 已上线、预览与分享
+
+**GitHub Pages 线上地址：[https://tashangkd.github.io/StarWhisper-site/](https://tashangkd.github.io/StarWhisper-site/)**  
+仓库：[TashanGKD/StarWhisper-site](https://github.com/TashanGKD/StarWhisper-site)（public，`main` 分支 / root 目录，已启用 Pages；2026-12-26 上线）。
+
+GitHub Pages 是静态托管：页面通过内嵌的设计快照展示公开星榜（12.24 23:03 CST），不会请求不存在的同源 API；如需实时星榜，需在 Node / Nginx 服务器上运行 `server.mjs` 的同源代理（当前未部署实时后端）。本地预览仍为 [http://127.0.0.1:4173/](http://127.0.0.1:4173/)。
+
+GitHub 仓库保存的是发布快照；本地独立仓库保留 v1.0 → v3.2 的全部提交、标签和历史 preview / share 存档。
 
 本地预览：[http://127.0.0.1:4173/](http://127.0.0.1:4173/)（`node server.mjs` 或 `npm run start`；零依赖）。
 
@@ -60,7 +67,7 @@ cd astroharbor-redesign
 node scripts/build-standalone.cjs   # package 3.2.0 → share/StarWhisper-v3.2-standalone.html
 ```
 
-**TashanGKD 部署：尚未完成。** 确认 TashanGKD 是公开的 GitHub 组织，拥有公开站点 `tashan.ac.cn`；还发现现有公开 Gaia 站点 `https://gaia.tashan.ac.cn/`（仍是旧 AstroHarbor 文案的 React 页面），很可能是部署目标。但这台机器没有它的 GitHub / SSH / 服务器发布凭据，也没有可写入的 StarWhisper 仓库；因此本轮没有向任何第三方服务器上传文件。部署所需的访问方式与建议见 [DEPLOYMENT.md](DEPLOYMENT.md)。站点本身已是可部署的静态工程与单文件，拿到目标仓库或服务器入口后可以直接发布。
+部署记录、后续实时后端方案与自定义域名步骤见 [DEPLOYMENT.md](DEPLOYMENT.md)。Tashan 现有的 `https://gaia.tashan.ac.cn/`（旧 React 页面）本轮未改动。
 
 ## 版本管理
 
@@ -81,6 +88,7 @@ astroharbor-redesign/
 ├─ data.js                          榜单快照 + 隐藏证据 dossier
 ├─ server.mjs                       本地预览 + 只读同源榜单代理
 ├─ package.json                     版本 3.2.0，name: starwhisper-official-site
+├─ .nojekyll                         GitHub Pages 直接发布静态文件
 ├─ README.md · CHANGELOG.md · DEPLOYMENT.md
 ├─ assets/
 │  ├─ task-exoplanet.jpg            NASA/JPL-Caltech · HAT-P-11b 凌星艺术图
@@ -100,6 +108,7 @@ astroharbor-redesign/
 - 页脚、meta、顶栏 wordmark、首屏眉题均为 StarWhisper；轨道 logo SVG 未改动；旧 AstroHarbor 字符串在页面源文件中已清零（公开榜单的参赛队伍自填信息除外）。
 - 星图与星系 Canvas 仍在运动；彗星、赛题图动画与提示词复制保持可用；The Evidence 仍隐藏。
 - 单文件 `share/StarWhisper-v3.2-standalone.html` 以 `file://` 在隔离目录打开：字体、动态星野、赛题图、深色星榜、快照数据均正常，`localResources` 为空；控制台无异常。
+- 公网 `https://tashangkd.github.io/StarWhisper-site/`：返回 200，`<title>` 为 StarWhisper 完整赛名；字体与两张 NASA 图片加载成功；深色星榜渲染 4 行快照并标为「演示快照」；四个字体检测通过、无横向溢出；无 404 资源、控制台无异常。
 
 ## 图像与字体声明
 
@@ -107,4 +116,4 @@ astroharbor-redesign/
 - 赛题 02：Black Hole Accretion Disk Visualization — NASA's Goddard Space Flight Center / Jeremy Schnittman，公共领域。
 - 星图、螺旋星系、彗星与动态轨迹为本项目用 Canvas 2D / CSS 原创绘制；左上角轨道 logo 为原有设计，原样保留。
 - 字体：Noto Serif SC / Noto Sans SC、Instrument Serif、IBM Plex Mono，SIL Open Font License，本地 WOFF2 子集。
-- 由退火科技提供技术支持。独立前端概念设计，非官方已上线页面；部署状态见 [DEPLOYMENT.md](DEPLOYMENT.md)。
+- 由退火科技提供技术支持。独立前端概念设计，非官方页面；线上静态预览见 [DEPLOYMENT.md](DEPLOYMENT.md)。

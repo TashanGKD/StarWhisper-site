@@ -23,9 +23,10 @@
 
 - `package.json` 3.2.0；页面 meta/页脚 v3.2；构建脚本输出改为 `share/StarWhisper-v3.2-standalone.html`（约 1.4 MB，12 个内嵌资源、0 外部文件，meta 标记改为 `starwhisper-build`）。
 - 字体子集按新文案重建；新增 `preview/v3.2/` 共 20 张预览；历史单文件、预览和标签保留。
-- 新增 [DEPLOYMENT.md](DEPLOYMENT.md)，记录 TashanGKD 部署检查结果与仍需提供的访问条件。
+- 新增 [DEPLOYMENT.md](DEPLOYMENT.md)，记录 TashanGKD GitHub Pages 部署与后续更新方式。
+- **已上线 GitHub Pages：<https://tashangkd.github.io/StarWhisper-site/>**（仓库 [TashanGKD/StarWhisper-site](https://github.com/TashanGKD/StarWhisper-site)，`main` / root，`.nojekyll`）。静态托管不运行 `server.mjs` 代理，因此星榜使用内嵌快照；`app.js` 在 `file:` 与 `*.github.io` 下直接跳过同源 API 请求，避免 404；页脚说明同步为「榜单优先公开 API，静态托管使用设计快照」。
 
-**部署：尚未完成。** 公开的 TashanGKD 组织存在（`tashan.ac.cn`），但没有找到公开的 StarWhisper 仓库或可用上传入口；本机也没有 GitHub 登录、`gh`、PAT、SSH 密钥或已有 remote。本轮未创建仓库、未 push、未上传任何文件。需要目标仓库或服务器访问方式后再发布。
+**部署：** 已通过 GitHub API 发布仓库初始快照（120 个站点文件 + `.nojekyll`，约 53 MB），并启用 GitHub Pages；首次构建约 40 秒后公网返回 200。当前环境 GitHub Git HTTPS 直连被重置，使用 Git Data API 而非 `git push`。Tashan 原有 `gaia.tashan.ac.cn` React 页面本轮未改动。
 
 ### 验证记录
 
@@ -34,6 +35,7 @@
 - 星榜 computed class = `section section--dark section--board board`，底色 `rgb(6, 10, 17)`；活动标签 A 下划线 `rgb(233, 180, 117)`；赛道 B 切换成功（最高分 99.37）；实时 / 快照与行渲染正常。
 - 页脚、标题、OG、品牌、眉题、榜单 caption、公开证据、提示词模板首句均已替换为 StarWhisper；轨道 logo 未改动。
 - `file://` 单文件版在隔离目录打开：深色星榜、字体、赛题图、动态星图与星系、快照数据均正常；`localResources` 为空，控制台无异常。
+- 公网 GitHub Pages 用 Edge 重新渲染：标题、字体、赛题图、深色星榜（4 行快照）正常；静态托管快捷逻辑生效后不再请求 `/api/v1/leaderboard`，无 404、控制台无 error。
 
 ## v3.1 · 2026-12-25 · 星野、彗星拖尾与真实赛题画面
 

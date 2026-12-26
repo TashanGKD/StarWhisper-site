@@ -1689,11 +1689,18 @@
 
   async function refreshBoard(userInitiated = false) {
     if (state.boardLoading) return;
-    if (window.location.protocol === "file:") {
+    const staticHost = window.location.protocol === "file:" || /\.github\.io$/i.test(window.location.hostname);
+    if (staticHost) {
       state.leaderboard = state.snapshot;
       state.boardSource = "snapshot";
       renderBoard();
-      if (userInitiated) showToast("当前为离线预览，榜单使用内置快照");
+      if (userInitiated) {
+        showToast(
+          window.location.protocol === "file:"
+            ? "当前为离线预览，榜单使用内置快照"
+            : "当前为 GitHub Pages 静态预览，榜单使用内置快照"
+        );
+      }
       return;
     }
     state.boardLoading = true;

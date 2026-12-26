@@ -1,68 +1,61 @@
-# StarWhisper 官方赛题站 · 部署说明与当前状态
+# StarWhisper 官方赛题站 · 部署记录
 
-更新：2026-12-26
+最后更新：2026-12-26（v3.2 已上线）
 
-## 当前状态：尚未上线
+## 已上线地址
 
-本轮检查了以下环境，确认**目前无法把站点实际发布到 TashanGKD 的服务器**：
+- **站点：** [https://tashangkd.github.io/StarWhisper-site/](https://tashangkd.github.io/StarWhisper-site/)
+- **仓库：** [TashanGKD/StarWhisper-site](https://github.com/TashanGKD/StarWhisper-site)（public，默认分支 `main`）
+- **部署方式：** GitHub Pages，Source = `main` / root，已添加 `.nojekyll`。
+- **状态：** 已上线；首页返回 200，标题为 `StarWhisper · 星语 · 盖亚智能体科学发现挑战赛`，字体与 NASA 赛题图片正常加载，深色星榜正常。
 
-- GitHub 公共组织 [TashanGKD](https://github.com/TashanGKD) 存在（组织名 Tashan），公开站点为 `https://tashan.ac.cn/`，并有 GitHub Pages 用法（例如 `https://tashangkd.github.io/cc_plugins/`）。
-- 进一步发现 Tashan 已有一个公开的 Gaia 站点：`https://gaia.tashan.ac.cn/`（标题「Gaia · 他山天文科学验证赛」，nginx 上的 React 单页应用，页面仍用旧 AstroHarbor 文案）。它很可能就是本次建议的部署目标；该站当前公开可读，但本机没有它的仓库、SSH、管理后台或发布入口。
-- 公开仓库列表中没有 StarWhisper / 星语赛题站仓库，也没有公开写明可用于静态站发布的服务器地址或上传入口。
-- 本机没有 `gh` CLI、`GITHUB_TOKEN` / `GH_TOKEN` 环境变量、SSH 私钥，也没有为这个仓库配置 Git remote。Git 凭据管理器未保存 GitHub 凭据（读取时只弹出了要求交互登录的窗口，已取消并关闭）。
-- 因此本轮**没有创建仓库、没有 push、没有向任何服务器上传文件，也没有修改 TashanGKD、`gaia.tashan.ac.cn` 的任何内容**。
+### 发布方式与环境备注
 
-站点工程已经完整准备好，下面任选一种授权方式后即可发布。
+- 用户 GitHub 账号（`UCAS2026`）已通过 Git Credential Manager 授权（`repo`、`workflow`、`gist` scope），对 `TashanGKD/StarWhisper-site` 有 admin 权限。
+- 当前环境直连 `github.com` 的 Git HTTPS 连接会被重置（全局还把 GitHub URL 改写到了 `ghfast.top`），因此初次发布与后续更新使用 **GitHub REST / Git Data API** 上传同一份文件树并更新 `main`，没有把 OAuth 凭据发送到第三方代理。
+- 远程仓库是发布快照（含全部站点文件、预览、单文件与文档，共 121 个文件，约 53 MB）；本地 `astroharbor-redesign` 独立仓库保留完整 v1.0 → v3.2 提交与标签历史。
+- 2026-12-26 上线时首页 `main` 指向发布提交 `043216e18b1a455c57ea4ac82ec6cd4fe4d32d2c`；之后若更新页面，该 SHA 会前进。
 
-## 需要你提供 / 确认的内容
+### 静态托管的边界
 
-发布前请确定目标仓库或服务器；具体的凭据 **不要直接贴在对话里**，放在这台机器可用的安全位置，或由你在界面里登录。
+GitHub Pages 不运行 `server.mjs`，所以公网静态站**没有实时榜单代理**：
 
-### 路线 A：TashanGKD 的 GitHub 仓库 + GitHub Pages（最简单的静态发布）
+- `app.js` 在 `file:` 与 `*.github.io` 环境下直接使用内嵌的设计快照（2026-12-24 23:03 CST），**不再请求同源 `/api/v1/leaderboard`**，控制台不会出现 404。
+- 顶栏星榜状态显示「演示快照」，手动点击刷新会提示「当前为 GitHub Pages 静态预览，榜单使用内置快照」。
+- 其余功能（星图、螺旋星系、彗星、赛题画面动画、提示词复制、双赛道切换）都是前端本地逻辑，静态托管下正常。
+- 如需实时星榜：把站点部署到运行 `node server.mjs` 的服务器（同源 `/api/v1/leaderboard` 代理）并让 Nginx 反代到 4173；或另外提供对 `https://astro.deltae.tech/api/v1/leaderboard` 的同源代理 / CORS 方案（上游当前没有 `Access-Control-Allow-Origin`，浏览器不能直连）。
 
-需要你做：
+### 关于其他 Tashan 站点
 
-1. 用你的 GitHub 账号在 TashanGKD 下创建一个空仓库（例如 `StarWhisper-site`），或告诉我们已有的目标仓库名与分支。
-2. 在这台机器上登录一个有写入权限的 GitHub 账号，或让仓库可被当前凭据推送（若使用 PAT，请用本地凭据管理器保存，不要发到聊天里）。
-3. 告知是否接受 GitHub Pages 地址 `https://tashangkd.github.io/<仓库名>/` 作为公网地址；如果你要自定义域名（例如 `starwhisper.tashan.ac.cn`），还需要该域名解析到 GitHub Pages 的 CNAME。
+- `https://tashan.ac.cn/` 为 Tashan 公开社区站点。
+- `https://gaia.tashan.ac.cn/` 是现有公开的「Gaia · 他山天文科学验证赛」React 页面（仍为旧 AstroHarbor 文案），**本轮没有修改它**，也没有它的发布权限；本次上线在 GitHub Pages 的 StarWhisper-site，而非替换该域名。
+- 如需自定义域名（如 `starwhisper.tashan.ac.cn`）：在 GitHub 仓库 Settings → Pages → Custom domain 添加；在 DNS 添加 CNAME 指向 `tashangkd.github.io`；开启 Enforce HTTPS。可另行请你提供域名与 DNS 权限后执行。
 
-之后我们可以：
-
-```bash
-# 仅示意：在确认目标仓库后执行
-git remote add origin https://github.com/TashanGKD/<仓库名>.git
-git push -u origin main
-# 在 GitHub → Settings → Pages 选择 main / root
-```
-
-注意：GitHub Pages 只有静态文件。页面会显示内嵌的榜单快照（或直连上游 API，若浏览器允许跨域），**不会运行 `server.mjs` 的同源代理**；如需实时榜单的稳定代理，请使用路线 B 或另外加服务端代理。
-
-### 路线 B：Tashan 的自用服务器（Nginx / Node）
-
-需要你提供：
-
-- 服务器域名或 IP、SSH 主机别名（在 `~/.ssh/config` 中配置好，且本机可无交互登录）；
-- 希望部署到服务器上的目录；
-- 谁负责 DNS 与 HTTPS（若已有 Nginx 站点，需要允许新增一个 server block / 反代）；
-- 是否希望启用实时榜单代理（`node server.mjs`，默认 `127.0.0.1:4173`）。
-
-发布内容可以是整个 `astroharbor-redesign` 目录（静态文件 + 可选 Node 代理）：
+## 本地预览与单文件
 
 ```bash
 cd astroharbor-redesign
-node server.mjs          # 预览 / 可选服务端口（零依赖）
+node server.mjs            # http://127.0.0.1:4173/  （实时榜单同源代理，仅本地/Node 服务器）
+node scripts/build-fonts.cjs
+node scripts/build-standalone.cjs   # → share/StarWhisper-v3.2-standalone.html
 ```
 
-或只部署静态文件并把 `/api/v1/leaderboard` 反代到 `https://astro.deltae.tech/api/v1/leaderboard`。
+单文件可直接打开、下载或作为独立静态页上传；不依赖其他文件。
 
-如果只想要一个文件，也可以直接上传
-[share/StarWhisper-v3.2-standalone.html](share/StarWhisper-v3.2-standalone.html) 作为独立页面——它不依赖任何其他文件。
+## 后续更新页面（GitHub API 路线）
 
-## 发布验证清单（上线后）
+若本机仍无法直接 `git push`，可用已登录账号的 GCM 凭据读 `git credential fill`，通过 GitHub Git Data API：
 
-- [ ] 首页返回 200，标题为 `StarWhisper · 星语 · 盖亚智能体科学发现挑战赛`；
-- [ ] 顶栏与页脚显示 StarWhisper，轨道 logo 保留；
-- [ ] 公开星榜为深空色，可在 A / B 赛道间切换；
-- [ ] 单文件版或静态路径下的字体、赛题图片、星图与星系动画正常；
-- [ ] 页脚「由退火科技提供技术支持」与图像署名可见；
-- [ ] 若启用实时代理，`/api/v1/leaderboard` 返回 200；否则确认页面回退到设计快照的提示可见。
+1. `POST /git/blobs` 上传改动文件内容；
+2. `POST /git/trees`（带 `base_tree` = 当前远程 main tree）只覆盖改动路径；
+3. `POST /git/commits`（`parents` = 当前远程 main commit）；
+4. `PATCH /git/refs/heads/main` 更新引用。
+
+也可在 GitHub 网页上传改动，或先在网络可直连 GitHub 的环境执行 `git push`。推送后 Pages 通常 30–60 秒重新构建。
+
+## 上线验证记录
+
+- 公网 URL 200；`<title>`、`meta version=3.2`、StarWhisper 顶栏、完整中文赛名眉题与深色星榜类名正确。
+- 页面资源：`styles.css` / `app.js` / `data.js` / 两幅 NASA 图片 / 10 个字体文件 / 单文件下载均返回 200。
+- 1440×900 的 Edge 真实渲染：4 项字体检测通过、无横向溢出、星榜显示 4 行快照、`data-source=snapshot`。
+- 修复后公网无 404 资源请求；控制台无 error。

@@ -1,0 +1,12 @@
+{
+  "name": "starwhisper-official-site",
+  "version": "3.2.0",
+  "private": true,
+  "description": "StarWhisper · 星语 · 盖亚智能体科学发现挑战赛官方赛题站（v3.2 前端概念设计）",
+  "scripts": {
+    "start": "node server.mjs",
+    "build:fonts": "node scripts/build-fonts.cjs",
+    "build:share": "node scripts/build-standalone.cjs",
+    "build": "node scripts/build-standalone.cjs"
+  }
+}
